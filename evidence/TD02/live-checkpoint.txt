@@ -1,0 +1,31 @@
+TD02 LIVE CHECKPOINT — 2026-12-02
+
+Registry image:
+ghcr.io/mehpreet25/delivery-api@sha256:29fbfe8b630dce7f5f7941ae5f97039a1a68c1c5fda3bdba7d6b0d93833ec17e
+
+Pulled exact immutable digest successfully.
+
+Live endpoint results:
+GET /healthz
+HTTP 200
+{"application":"delivery-api","status":"ok"}
+
+GET /version
+HTTP 200
+{"application":"delivery-api","environment":"course-lab","git_sha":"1437d5fa6c9c590622b36d86a58cdaf2abb614e7","version":"0.2.0"}
+
+GET /readyz (without PostgreSQL)
+HTTP 503 SERVICE UNAVAILABLE
+{"dependency":"postgres","status":"not_ready"}
+
+Readiness behavior: expected non-ready response when PostgreSQL is unavailable.
+
+Image inspection:
+User: 10001:10001
+OCI revision: 1437d5fa6c9c590622b36d86a58cdaf2abb614e7
+Healthcheck: /healthz
+OCI source label: https://github.com/student/docker-devops-foundations
+NOTE: OCI source label does not match the actual repository:
+https://github.com/mehpreet25/docker-devops-foundations
+
+Dockerfile and .dockerignore marker scan: no matches.
