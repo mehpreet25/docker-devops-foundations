@@ -150,7 +150,7 @@ jobs:
       - name: Generate CycloneDX SBOM for exact digest
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
-          version: "0.77.0"
+          version: "v0.77.0"
           scan-type: image
           image-ref: ${{ steps.metadata.outputs.image_ref }}
           scanners: vuln
@@ -161,7 +161,7 @@ jobs:
       - name: Generate vulnerability report for exact digest
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
-          version: "0.77.0"
+          version: "v0.77.0"
           scan-type: image
           image-ref: ${{ steps.metadata.outputs.image_ref }}
           scanners: vuln
