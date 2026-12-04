@@ -70,6 +70,17 @@ services:
       course.lab: TD04
       course.environment: course-lab
 
+
+    user: "10001:10001"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+
+
   proxy:
     image: ${NGINX_IMAGE}
     platform: linux/amd64
@@ -97,6 +108,16 @@ services:
     labels:
       course.lab: TD04
       course.environment: course-lab
+
+
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,mode=1777
+
 
 networks:
   edge:
