@@ -23,7 +23,8 @@ LABEL org.opencontainers.image.title="delivery-api" \
       org.opencontainers.image.source="${SOURCE_URL}"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    GIT_SHA=${GIT_SHA}
 
 RUN groupadd --gid 10001 app && \
     useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin app
