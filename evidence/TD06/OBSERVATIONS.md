@@ -112,3 +112,44 @@ The intentional regression was a release-identity SHA mismatch. It did not inten
 Candidate D was deployed and passed its runtime checks. A controlled release-identity regression was then injected and detected as expected. The rollback script successfully restored P, and post-rollback smoke and regression checks passed.
 
 The final runtime state is P, healthy, with no pending operation. The original pre-deployment HOLD remains a historical review decision; the self-risk-acceptance record is not independent or instructor approval. Whether that approval process satisfies the course requirements remains a separate question.
+
+## Supplementary live verification — 2026-12-15
+
+The following checks were performed after the rollback evidence above was recorded.
+
+### Active rollback verification
+
+- Active image: P — `ghcr.io/mehpreet25/delivery-api@sha256:6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3`.
+- Running API image matches the saved `current_image`: PASS.
+- API container health: healthy.
+- Active image OCI source revision: `06935eca58792c46740a351a1722688a9b3aeba5`.
+- Saved release state records P as current and D as previous.
+
+### Additional runtime checks
+
+- Live smoke test: PASS.
+- Live regression suite: PASS.
+- Runtime contract verification: PASS.
+- API runtime security and resource limits: PASS.
+- Proxy runtime security, resource limits and loopback-only publication: PASS.
+- PostgreSQL runtime resource limits, persistent writable data volume and read-only secret mount: PASS.
+- Network isolation, persistence and host port exposure: PASS.
+
+### CI artifact verification
+
+- CI run: `47344190533`.
+- CI conclusion: success.
+- CI head SHA: `06935eca58792c46740a351a1722688a9b3aeba5`.
+- Checksum-verified artifact source SHA: `06935eca58792c46740a351a1722688a9b3aeba5`.
+- CI artifact checksum verification: PASS for `digest.txt`, `source.txt`, `sbom.cdx.json` and `vulnerabilities.json`.
+- Recorded CI image digest matches active rollback image P.
+
+### Outstanding record discrepancies
+
+- `APPROVAL.md` remains `decision=PENDING`, with reviewer and decision timestamp also pending. No independent or instructor approval is claimed.
+- `previous-release.txt` records image `29fbfe8...`, whereas the live rollback state records P (`6b6d473...`) as current and D (`ce4f491...`) as previous. The historical file has not been changed.
+- `release-source.txt` records `8af3b95e65efe7acde7ce2a777c6aac66189d807`, which differs from the verified CI artifact source SHA (`06935eca58792c46740a351a1722688a9b3aeba5`). The historical record has not been changed.
+
+### Supplementary conclusion
+
+The active rollback image, live smoke test, regression suite, runtime contract and checksum-verified CI artifacts were independently rechecked and passed. The CI run and its artifact source identity agree. Approval remains pending, and the historical previous-release and release-source records retain the discrepancies documented above. These outstanding records are not represented as passed or silently corrected.
