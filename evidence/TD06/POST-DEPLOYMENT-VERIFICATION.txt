@@ -1,0 +1,32 @@
+verification_type=POST_DEPLOYMENT_VERIFICATION
+verified_at_utc=2026-12-15T18:30:02Z
+
+candidate=ghcr.io/mehpreet25/delivery-api@sha256:ce4f49130c07f2b1c9deac810ed3101daa52f72447a211cb106c34dfc3f26307
+source_sha=0c814f684614f519a8c5b704301ae46b97f1caaf
+ci_run_id=49566194859
+ci_run_url=https://github.com/mehpreet25/docker-devops-foundations/actions/runs/49566194859
+
+previous_image=ghcr.io/mehpreet25/delivery-api@sha256:6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3
+
+deployment_result=PASS
+deployment_output=Candidate deployed and verified
+health=liveness, readiness, postgres, delivery-api and delivery-proxy passed
+release_identity=Exact API digest matches release.env
+persistence=Original TD03 SQL and API persistence markers remain
+network_isolation=All reported checks passed
+volume_mounts=All reported named volume and secret mounts passed
+host_port_exposure=Only proxy published at 127.0.0.1:8080; API and PostgreSQL have no host port publication
+
+release_state_current_image=ghcr.io/mehpreet25/delivery-api@sha256:ce4f49130c07f2b1c9deac810ed3101daa52f72447a211cb106c34dfc3f26307
+release_state_previous_image=ghcr.io/mehpreet25/delivery-api@sha256:6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3
+pending_marker=ABSENT
+running_container=HEALTHY
+
+risk_acceptance=SELF_APPROVED by developer; not independent security review or instructor approval
+vulnerability_disposition=63 HIGH findings remain as recorded in SELF-RISK-ACCEPTANCE-0c814f6.txt
+
+repository_head_at_record_creation=cdef066d201a155ea5c1f496d5e1aa5793aff02a
+
+rollback_execution=NOT YET RUN
+intentional_regression_injection=NOT YET RUN
+post_rollback_verification=NOT YET RUN
