@@ -1,0 +1,28 @@
+verification_type=POST_ROLLBACK_VERIFICATION
+verified_at_utc=2026-12-15T18:37:28Z
+
+restored_image=ghcr.io/mehpreet25/delivery-api@sha256:6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3
+rolled_back_candidate=ghcr.io/mehpreet25/delivery-api@sha256:ce4f49130c07f2b1c9deac810ed3101daa52f72447a211cb106c34dfc3f26307
+
+rollback_result=PASS
+rollback_output=rollback activated and verified
+container_status=running
+container_health=healthy
+release_identity=Running API digest matches release.env
+pending_marker=ABSENT
+
+smoke_test=PASS
+regression_test=PASS
+postgres_health=PASS
+delivery_api_health=PASS
+delivery_proxy_health=PASS
+td03_persistence=Original SQL and API persistence markers remain
+network_isolation=PASS
+volume_mounts=PASS
+host_port_exposure=Only proxy published at 127.0.0.1:8080; API and PostgreSQL have no host port publication
+
+release_state_current_image=ghcr.io/mehpreet25/delivery-api@sha256:6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3
+release_state_previous_image=ghcr.io/mehpreet25/delivery-api@sha256:ce4f49130c07f2b1c9deac810ed3101daa52f72447a211cb106c34dfc3f26307
+
+rollback_scope=API image rollback only; PostgreSQL data was preserved
+intentional_regression_injection=NOT YET RUN
