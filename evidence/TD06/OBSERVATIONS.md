@@ -1,0 +1,96 @@
+# TD06 — Deployment and Rollback Observations
+
+## Execution environment
+
+- Observed at (UTC): 2026-12-15 17:55:36 UTC
+- Docker version: 29.10.1
+- Repository: mehpreet25/docker-devops-foundations
+- Branch: coursework
+
+## Candidate release
+
+- Candidate image:
+  ghcr.io/mehpreet25/delivery-api@sha256:ce4f49130c07f2b1c9deac810ed3101daa52f72447a211cb106c34dfc3f26307
+- Candidate source SHA:
+  0c814f684614f519a8c5b704301ae46b97f1caaf
+- Previous image:
+  ghcr.io/mehpreet25/delivery-api@sha256:6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3
+
+## CI evidence
+
+- Workflow run: 49566194859
+- URL: https://github.com/mehpreet25/docker-devops-foundations/actions/runs/49566194859
+- Result: CI completed successfully; candidate image was published.
+- Candidate OCI index contains amd64 and arm64 manifests.
+- Trivy version: 0.77.0
+
+## Evidence integrity
+
+SHA256SUMS verification completed successfully.
+
+- digest.txt:
+  15b36a2c1afd1e93c7cdfe1f8ebd0a0a2764a1e8daeae1422381bffd3dae00c6
+- source.txt:
+  2550be74cae71e2f260396d125d295a8be8e37a917b0c0184ac300432d0932b8
+- sbom.cdx.json:
+  eaa5c6370683e17905ab11158b90579b3745ddfa96af906e1d5e3e4af68c7bcd
+- vulnerabilities.json:
+  a3cb29cd6ea26920f33b875f45d7224fe8e4b986702dea256779ce965f443f48
+
+All four files returned OK from:
+shasum -a 256 -c SHA256SUMS
+
+## Vulnerability review
+
+- Critical: 0
+- High: 63
+- Medium: 152
+- Low: 99
+- Unknown: 23
+- Distinct HIGH CVE identifiers: 19
+- HIGH CVEs with fixed versions listed: 8
+- HIGH CVEs without fixed versions listed: 11
+
+The final-image scan and frozen base-image scan contained the same 19 distinct HIGH CVE identifiers. This comparison does not establish that every package version or finding is identical.
+
+Pinned base image:
+python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+
+The semester manifest pins the base image. Changing its digest requires instructor approval.
+
+## Review decision
+
+- Review type: SELF_REVIEW
+- Reviewer: Developer (self-review)
+- Decision: HOLD
+- Timing: PRE_DEPLOYMENT
+
+The candidate was held because HIGH findings remain unresolved and no formal risk acceptance or independent approval is recorded. This self-review is not an independent approval.
+
+See SELF-REVIEW-0c814f6.txt for the detailed review record.
+
+## Deployment status
+
+- Previously running image verified: 6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3
+- Candidate deployment: BLOCKED — approval not recorded.
+- Deployment state file: not present at the time checked.
+- Pending operation marker: not present at the time checked.
+- Candidate smoke test: NOT RUN.
+- Candidate regression test: NOT RUN.
+
+## Rollback status
+
+- Intentional regression injection: NOT RUN.
+- Rollback script: NOT RUN.
+- Post-rollback smoke test: NOT RUN.
+- Post-rollback regression test: NOT RUN.
+
+Rollback behavior is therefore not claimed as demonstrated in this execution.
+
+## Conclusion
+
+The candidate image was built and published, its CI evidence was checksum-verified, and its vulnerability findings were reviewed. The recorded review decision is HOLD.
+
+Deployment and rollback validation remain blocked pending an appropriate approval decision. No claim is made that the candidate was deployed, that the intentional regression was triggered, or that rollback succeeded.
+
+Image rollback alone would not reverse changes to persistent PostgreSQL data.
