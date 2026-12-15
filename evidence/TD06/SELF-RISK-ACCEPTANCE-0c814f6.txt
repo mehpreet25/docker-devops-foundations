@@ -1,0 +1,21 @@
+candidate=ghcr.io/mehpreet25/delivery-api@sha256:ce4f49130c07f2b1c9deac810ed3101daa52f72447a211cb106c34dfc3f26307
+source_sha=0c814f684614f519a8c5b704301ae46b97f1caaf
+run_id=49566194859
+previous=ghcr.io/mehpreet25/delivery-api@sha256:6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3
+
+developer=Mehpreet Kaur
+risk_acceptor=Mehpreet Kaur
+review_type=SELF_RISK_ACCEPTANCE
+decided_at_utc=2026-12-15T18:23:42Z
+decision=SELF_APPROVED
+
+scan_disposition=0 CRITICAL, 63 HIGH, 152 MEDIUM, 99 LOW, 23 UNKNOWN; 19 distinct HIGH CVEs; 8 have fixed versions listed and 11 have no fixed version listed.
+
+base_image=python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+base_image_constraint=Base image is pinned by semester manifest; changing digest requires instructor approval.
+
+risk_acceptance=I acknowledge the unresolved vulnerability findings, including 63 HIGH findings, and accept this risk as my own decision for this candidate.
+independence=This is a self-acceptance, not an independent security review or instructor approval.
+testing=Candidate smoke tests, regression tests, intentional regression injection, rollback execution, and post-rollback tests have not been run.
+deployment_authorization=This record does not establish that self-approval satisfies course requirements. Deployment remains blocked if independent or instructor approval is required.
+rollback_trigger=Failed smoke test, release identity mismatch, critical CRUD or persistence regression, or runtime contract failure.
