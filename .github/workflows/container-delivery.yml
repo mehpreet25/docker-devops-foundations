@@ -182,7 +182,7 @@ jobs:
             echo "run_id=${GITHUB_RUN_ID}"
             echo "run_url=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             echo "image=${IMAGE_REF}"
-            echo "scanner=Trivy 0.73.0"
+            echo "scanner=Trivy 0.77.0"
             echo "scanned_at_utc=$(date -u +%FT%TZ)"
           } > release-evidence/source.txt
           (
