@@ -1,0 +1,3 @@
+=== 1. Supplied smoke check ===
+git_sha: expected '06935eca58792c46740a351a1722688a9b3aeba5', observed '0c814f684614f519a8c5b704301ae46b97f1caaf'
+exit_code=1

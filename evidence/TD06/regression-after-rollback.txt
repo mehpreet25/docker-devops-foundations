@@ -1,0 +1,24 @@
+=== 1. Supplied smoke check ===
+PASS: liveness, readiness, and release-identity checks succeeded
+PASS: API smoke check
+=== 2. Container health ===
+PASS: postgres is running and healthy
+PASS: delivery-api is running and healthy
+PASS: delivery-proxy is running and healthy
+=== 3. API release identity ===
+PASS: Exact API digest matches release.env
+=== 4. TD03 persistence regression ===
+PASS: original TD03 SQL and API persistence markers remain
+=== 5. Network isolation ===
+PASS: postgres network membership
+PASS: delivery-api network membership
+PASS: delivery-proxy network membership
+=== 6. Preserved named volume mounts ===
+PASS: postgres has td03-postgres-data mounted at /var/lib/postgresql/data
+PASS: postgres has td03-secret mounted at /run/secrets
+PASS: delivery-api has td03-secret mounted at /run/secrets
+=== 7. Host port exposure ===
+PASS: proxy published only at 127.0.0.1:8080
+PASS: delivery-api has no host port publication
+PASS: postgres has no host port publication
+PASS: all runtime, isolation, persistence and release regression checks succeeded

@@ -1,0 +1,4 @@
+verified_at_utc=2026-12-15T19:01:48Z
+rolled_back_image=ghcr.io/mehpreet25/delivery-api@sha256:6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3
+expected_previous_image=ghcr.io/mehpreet25/delivery-api@sha256:6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3
+health=healthy

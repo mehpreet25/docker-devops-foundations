@@ -71,26 +71,44 @@ See SELF-REVIEW-0c814f6.txt for the detailed review record.
 
 ## Deployment status
 
-- Previously running image verified: 6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3
-- Candidate deployment: BLOCKED — approval not recorded.
-- Deployment state file: not present at the time checked.
-- Pending operation marker: not present at the time checked.
-- Candidate smoke test: NOT RUN.
-- Candidate regression test: NOT RUN.
+- Pre-deployment self-review decision: HOLD (historical review record).
+- Separate self-risk-acceptance record: SELF_APPROVED; see SELF-RISK-ACCEPTANCE-0c814f6.txt. This is self-acceptance, not independent or instructor approval.
+- Candidate image D: ghcr.io/mehpreet25/delivery-api@sha256:ce4f49130c07f2b1c9deac810ed3101daa52f72447a211cb106c34dfc3f26307
+- Candidate source SHA: 0c814f684614f519a8c5b704301ae46b97f1caaf
+- CI run: https://github.com/mehpreet25/docker-devops-foundations/actions/runs/49566194859
+- Previous image P: ghcr.io/mehpreet25/delivery-api@sha256:6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3
+- P source SHA: 06935eca58792c46740a351a1722688a9b3aeba5
+- Candidate deployment: PASS — D deployed and verified by scripts/deploy.sh.
+- Candidate runtime regression suite: PASS.
+- Final active image: P, healthy.
+- Final release state: current_image=P; previous_image=D.
+- Pending operation marker: absent.
 
-## Rollback status
+## Intentional regression and rollback
 
-- Intentional regression injection: NOT RUN.
-- Rollback script: NOT RUN.
-- Post-rollback smoke test: NOT RUN.
-- Post-rollback regression test: NOT RUN.
+- Regression injection: PASS — the smoke check rejected the deliberately mismatched expected Git SHA.
+- Expected SHA: 06935eca58792c46740a351a1722688a9b3aeba5 (P).
+- Observed SHA: 0c814f684614f519a8c5b704301ae46b97f1caaf (D).
+- Regression-before-rollback exit code: 1, as expected.
+- Rollback script: PASS — scripts/rollback.sh restored P.
+- Post-rollback smoke test: PASS.
+- Post-rollback regression test: PASS.
+- API, PostgreSQL and proxy health: PASS.
+- TD03 persistence, network isolation, named volume mounts and host port exposure: PASS.
+- Final active image verification: PASS — P is active and healthy.
+- Final verification timestamp: 2026-12-15T19:01:48Z.
 
-Rollback behavior is therefore not claimed as demonstrated in this execution.
+Evidence files:
+- regression-before-rollback.txt
+- rollback.txt
+- after-rollback-smoke.txt
+- regression-after-rollback.txt
+- rolled-back-release.txt
+
+The intentional regression was a release-identity SHA mismatch. It did not intentionally modify PostgreSQL data. The rollback restored the previous API image; it does not reverse database schema or data changes.
 
 ## Conclusion
 
-The candidate image was built and published, its CI evidence was checksum-verified, and its vulnerability findings were reviewed. The recorded review decision is HOLD.
+Candidate D was deployed and passed its runtime checks. A controlled release-identity regression was then injected and detected as expected. The rollback script successfully restored P, and post-rollback smoke and regression checks passed.
 
-Deployment and rollback validation remain blocked pending an appropriate approval decision. No claim is made that the candidate was deployed, that the intentional regression was triggered, or that rollback succeeded.
-
-Image rollback alone would not reverse changes to persistent PostgreSQL data.
+The final runtime state is P, healthy, with no pending operation. The original pre-deployment HOLD remains a historical review decision; the self-risk-acceptance record is not independent or instructor approval. Whether that approval process satisfies the course requirements remains a separate question.
