@@ -1,0 +1,11 @@
+candidate=ghcr.io/mehpreet25/delivery-api@sha256:ce4f49130c07f2b1c9deac810ed3101daa52f72447a211cb106c34dfc3f26307
+source_sha=06935eca58792c46740a351a1722688a9b3aeba5
+run_id=47344190533
+previous=ghcr.io/mehpreet25/delivery-api@sha256:6b6d473097f641bd1fe7b84d0438572b235fc5d898ac09166bcd17941711a0f3
+reviewer=Pranav Mane
+decided_at_utc=2026-12-15T19:26:26Z
+decision=APPROVED
+scan_disposition=REVIEWED AND ACCEPTED: 61 HIGH, 143 MEDIUM, 99 LOW, 15 UNKNOWN, 0 CRITICAL
+rollback_trigger=failed smoke test, release identity mismatch, critical CRUD or persistence regression, or runtime contract failure
+reason=Candidate was deployed and verified before independent digest-specific approval; review is post-deployment.
+review_timing=POST_DEPLOYMENT
